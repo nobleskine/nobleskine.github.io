@@ -180,8 +180,10 @@ try{
  const me=()=>{if(location.hash==='#me'){localStorage.setItem('w-skip','1');history.replaceState(null,'',location.pathname)}};
  me();addEventListener('hashchange',me);
  if(!localStorage.getItem('w-skip')){
-  const isNew=!localStorage.getItem('w-seen');localStorage.setItem('w-seen','1');
-  fetch('https://counter.sebastien-tran.workers.dev/hit'+(isNew?'?new=1':''),{method:'POST',keepalive:true}).catch(()=>{});
+  // n: how many times this browser has opened the page, this visit included
+  const n=(+localStorage.getItem('w-n')||(localStorage.getItem('w-seen')?1:0))+1;
+  localStorage.setItem('w-n',n);localStorage.setItem('w-seen','1');
+  fetch('https://counter.sebastien-tran.workers.dev/hit?n='+n+(n===1?'&new=1':''),{method:'POST',keepalive:true}).catch(()=>{});
  }
 }catch(e){}
 </script>
