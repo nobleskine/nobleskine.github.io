@@ -4,5 +4,7 @@
 NOAA buoy reading from Santa Monica Bay (stations 46221 and 46025), recorded into the
 page, and the sun follows the viewer's clock.
 
-It is one self-contained HTML file drawn with WebGL, with no external requests.
+It is one self-contained HTML file drawn with WebGL. Its only outside request is a visit
+counter, a Cloudflare Worker; open the site with `#me` at the end of the address to stop
+counting your own visits from that browser.
 Served by GitHub Pages at https://nobleskine.github.io.

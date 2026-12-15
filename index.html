@@ -173,5 +173,17 @@ requestAnimationFrame(frame);
 }
 }
 </script>
+<script>
+// Visit counter (a Cloudflare Worker). Opening the site once with #me at the end
+// of the address stops counting visits from that browser.
+try{
+ const me=()=>{if(location.hash==='#me'){localStorage.setItem('w-skip','1');history.replaceState(null,'',location.pathname)}};
+ me();addEventListener('hashchange',me);
+ if(!localStorage.getItem('w-skip')){
+  const isNew=!localStorage.getItem('w-seen');localStorage.setItem('w-seen','1');
+  fetch('https://counter.sebastien-tran.workers.dev/hit'+(isNew?'?new=1':''),{method:'POST',keepalive:true}).catch(()=>{});
+ }
+}catch(e){}
+</script>
 </body>
 </html>
