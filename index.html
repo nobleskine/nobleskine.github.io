@@ -183,7 +183,12 @@ try{
   // n: how many times this browser has opened the page, this visit included
   const n=(+localStorage.getItem('w-n')||(localStorage.getItem('w-seen')?1:0))+1;
   localStorage.setItem('w-n',n);localStorage.setItem('w-seen','1');
-  fetch('https://counter.sebastien-tran.workers.dev/hit?n='+n+(n===1?'&new=1':''),{method:'POST',keepalive:true}).catch(()=>{});
+  // Where the visitor came from: a ?from= tag on the link, else the linking site
+  let src='';const q=new URLSearchParams(location.search);
+  src=q.get('from')||q.get('utm_source')||'';
+  if(src)history.replaceState(null,'',location.pathname+location.hash);
+  else if(document.referrer){const r=new URL(document.referrer).hostname.replace(/^www\./,'');if(r!==location.hostname)src=r}
+  fetch('https://counter.sebastien-tran.workers.dev/hit?n='+n+(n===1?'&new=1':'')+(src?'&src='+encodeURIComponent(src):''),{method:'POST',keepalive:true}).catch(()=>{});
  }
 }catch(e){}
 </script>
